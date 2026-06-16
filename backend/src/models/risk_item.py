@@ -15,5 +15,6 @@ class RiskItem(Base):
     suggestion: Mapped[str] = mapped_column(Text)
     start_pos: Mapped[int] = mapped_column(Integer, default=0)
     end_pos: Mapped[int] = mapped_column(Integer, default=0)
+    risk_fingerprint: Mapped[str] = mapped_column(String(64), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 

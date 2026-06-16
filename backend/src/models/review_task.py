@@ -9,6 +9,7 @@ class ReviewTask(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"))
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    parent_review_id: Mapped[int | None] = mapped_column(ForeignKey("review_tasks.id"), nullable=True)
     status: Mapped[str] = mapped_column(String(32), default="pending")
     risk_level: Mapped[str] = mapped_column(String(32), default=RiskLevel.NONE.value)
     summary: Mapped[str] = mapped_column(Text, default="")
